@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Chatbot - AI Health Assistant</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>MediBot AI</span>
+                </div>
+                <div class="header-info">
+                    <span class="status-badge">
+                        <i class="fas fa-circle"></i> Online
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Welcome Section -->
+            <div class="welcome-section" id="welcomeSection">
+                <div class="welcome-content">
+                    <h1 class="welcome-title">
+                        <i class="fas fa-robot"></i>
+                        Welcome to MediBot AI
+                    </h1>
+                    <p class="welcome-subtitle">
+                        Your AI-powered medical assistant. Ask me anything about health, symptoms, or medical conditions.
+                    </p>
+                    <div class="feature-cards">
+                        <div class="feature-card">
+                            <i class="fas fa-brain"></i>
+                            <h3>AI-Powered</h3>
+                            <p>Advanced Gemini AI technology</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-book-medical"></i>
+                            <h3>Medical Knowledge</h3>
+                            <p>Trained on medical literature</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-clock"></i>
+                            <h3>24/7 Available</h3>
+                            <p>Always here to help</p>
+                        </div>
+                    </div>
+                    <button class="start-btn" onclick="startChat()">
+                        <i class="fas fa-comment-medical"></i>
+                        Start Conversation
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Section -->
+            <div class="chat-section" id="chatSection" style="display: none;">
+                <div class="chat-container">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="chat-header-info">
+                            <i class="fas fa-robot"></i>
+                            <div>
+                                <h3>MediBot AI</h3>
+                                <p>Medical Assistant</p>
+                            </div>
+                        </div>
+                        <button class="back-btn" onclick="backToWelcome()">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-bubble">
+                                    Hello! I'm your medical assistant. I can help answer questions about health conditions, symptoms, and treatments. How can I help you today?
+                                </div>
+                                <div class="message-time">Just now</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Typing Indicator -->
+                    <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="typing-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="chat-input-container">
+                        <div class="chat-input-wrapper">
+                            <textarea
+                                id="messageInput"
+                                class="chat-input"
+                                placeholder="Type your medical question here..."
+                                rows="1"
+                                onkeypress="handleKeyPress(event)"
+                            ></textarea>
+                            <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="input-hint">
+                            <i class="fas fa-info-circle"></i>
+                            Press Enter to send, Shift + Enter for new line
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suggested Questions -->
+                <div class="suggested-questions">
+                    <h4><i class="fas fa-lightbulb"></i> Suggested Questions:</h4>
+                    <div class="suggestion-chips">
+                        <button class="suggestion-chip" onclick="askQuestion('What is acne?')">
+                            What is acne?
+                        </button>
+                        <button class="suggestion-chip" onclick="askQuestion('How to treat diabetes?')">
+                            How to treat diabetes?
+                        </button>
+                        <button class="suggestion-chip" onclick="askQuestion('What are symptoms of flu?')">
+                            What are symptoms of flu?
+                        </button>
+                        <button class="suggestion-chip" onclick="askQuestion('How to lower blood pressure?')">
+                            How to lower blood pressure?
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Disclaimer:</strong> This chatbot provides general medical information only.
+                Always consult a healthcare professional for medical advice.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

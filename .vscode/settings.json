@@ -1,0 +1,20 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}\\venv-medibot\\Scripts\\python.exe",
+    "jupyter.notebookFileRoot": "${workspaceFolder}",
+    "python.terminal.activateEnvironment": true,
+    "python.envFile": "${workspaceFolder}/.env",
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/*.pyc": true,
+        "**/.pytest_cache": true
+    },
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}"
+    ],
+    "jupyter.kernels.filter": [
+        {
+            "path": "${workspaceFolder}\\venv-medibot\\Scripts\\python.exe",
+            "type": "pythonEnvironment"
+        }
+    ]
+}
